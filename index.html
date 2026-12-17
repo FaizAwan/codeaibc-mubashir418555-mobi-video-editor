@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mobi Video Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.6/dist/ffmpeg.min.js"></script>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo">🎬 Mobi Video Editor</div>
+        <div class="project-name" contenteditable="true">Untitled Project</div>
+        <div class="top-actions">
+            <button id="undoBtn" title="Undo" aria-label="Undo" disabled>↶</button>
+            <button id="redoBtn" title="Redo" aria-label="Redo" disabled>↷</button>
+            <button id="exportBtn" title="Export" aria-label="Export">Export</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="preview-section">
+            <video id="previewVideo" class="preview-player" controls></video>
+            <div class="preview-controls">
+                <button id="playPauseBtn">▶︎</button>
+                <span id="timeDisplay">00:00 / 00:00</span>
+                <button id="fullscreenBtn">⛶</button>
+            </div>
+        </section>
+
+        <section class="timeline-section">
+            <div class="timeline-controls">
+                <button id="zoomInBtn">+</button>
+                <button id="zoomOutBtn">–</button>
+                <select id="aspectRatioSelect">
+                    <option value="16:9">16:9 YouTube</option>
+                    <option value="9:16">9:16 Shorts/Reels</option>
+                    <option value="1:1">1:1 Square</option>
+                    <option value="4:5">4:5</option>
+                </select>
+            </div>
+            <div id="timeline" class="timeline"></div>
+            <div id="playhead" class="playhead"></div>
+        </section>
+
+        <section class="toolbar-section">
+            <button class="tool-btn" data-tool="import">Import</button>
+            <button class="tool-btn" data-tool="edit">Edit</button>
+            <button class="tool-btn" data-tool="audio">Audio</button>
+            <button class="tool-btn" data-tool="text">Text</button>
+            <button class="tool-btn" data-tool="stickers">Stickers</button>
+            <button class="tool-btn" data-tool="effects">Effects</button>
+            <button class="tool-btn" data-tool="filters">Filters</button>
+            <button class="tool-btn" data-tool="format">Format</button>
+        </section>
+
+        <section id="modalContainer" class="modal hidden" aria-hidden="true"></section>
+    </main>
+
+    <footer class="footer">
+        Created by Muhammad Mubashir Ameen Sanjrani Baloch
+    </footer>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
